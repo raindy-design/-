@@ -1,0 +1,2869 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>班前班后会 - 移动端</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --card: #ffffff;
+      --line: #e5e7eb;
+      --line-light: #eef0f3;
+      --text: #1f2937;
+      --subtext: #6b7280;
+      --muted: #9ca3af;
+      --primary: #1a3a6b;
+      --primary-light: #edf3fb;
+      --danger: #d14343;
+      --danger-light: #fff3f2;
+      --success: #2e7d55;
+      --success-light: #eef8f2;
+      --shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      --app-max-width: 520px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      background: var(--bg);
+    }
+
+    .app-shell {
+      width: min(100vw, var(--app-max-width));
+      max-width: var(--app-max-width);
+      min-height: 100vh;
+      height: 100dvh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app-header {
+      padding: max(12px, env(safe-area-inset-top)) 12px 8px;
+      background: var(--bg);
+      flex-shrink: 0;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .header-back {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1;
+      flex-shrink: 0;
+      cursor: default;
+      margin-top: 0;
+    }
+
+    .header-main {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-title {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--primary);
+    }
+
+    .header-badge {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .top-nav {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .top-nav button {
+      flex: 1;
+      height: 36px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 10px;
+      color: var(--subtext);
+      cursor: pointer;
+    }
+
+    .top-nav button.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .app-content {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 8px 12px 96px;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .summary-label {
+      font-size: 12px;
+      color: var(--subtext);
+      margin-bottom: 8px;
+    }
+
+    .summary-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .summary-sub {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 14px 10px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .section-desc {
+      font-size: 12px;
+      color: var(--subtext);
+      margin-top: 4px;
+    }
+
+    .segmented {
+      display: flex;
+      gap: 6px;
+      padding: 0 14px 12px;
+    }
+
+    .segmented button {
+      flex: 1;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--subtext);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .segmented button.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(26, 58, 107, 0.12);
+    }
+
+    .meeting-list {
+      padding: 0 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .meeting-item {
+      border: 1px solid var(--line-light);
+      border-radius: 12px;
+      background: #fff;
+      padding: 14px 12px 12px;
+    }
+
+    .meeting-item.before {
+      border-color: #dbeafe;
+      background: #f8fbff;
+    }
+
+    .meeting-item.after {
+      border-color: #dcfce7;
+      background: #f7fcf8;
+    }
+
+    .meeting-item-header {
+      display: block;
+    }
+
+    .meeting-item-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .meeting-item-meta {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 10px;
+    }
+
+    .meeting-item-field {
+      min-width: 0;
+    }
+
+    .meeting-item-label {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .meeting-item-value {
+      margin-top: 2px;
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .type-tag,
+    .minor-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 0 9px;
+      height: 24px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .type-tag.before {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .type-tag.after {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .minor-tag {
+      background: #f3f4f6;
+      color: var(--subtext);
+    }
+
+    .meeting-item-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .preview-label {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .preview-block {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+
+    .preview-block.compact {
+      -webkit-line-clamp: 2;
+    }
+
+    .meeting-item-actions {
+      margin-top: 10px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .text-btn {
+      flex: 1;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .text-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .text-btn.danger {
+      color: var(--danger);
+      background: var(--danger-light);
+      border-color: #f3cdca;
+    }
+
+    .filter-box {
+      padding: 0 12px 12px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .filter-box .full {
+      grid-column: 1 / -1;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      color: var(--subtext);
+      margin-bottom: 6px;
+    }
+
+    .control,
+    .control-textarea,
+    .control-select {
+      width: 100%;
+      min-height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      padding: 0 12px;
+      outline: none;
+    }
+
+    .control-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%239ca3af' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 34px;
+    }
+
+    .control:focus,
+    .control-textarea:focus,
+    .control-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26, 58, 107, 0.08);
+    }
+
+    .control-textarea {
+      min-height: 92px;
+      padding: 10px 12px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .plain-empty {
+      padding: 36px 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .sheet-mask {
+      display: none;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: min(100vw, var(--app-max-width));
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.4);
+      z-index: 1000;
+    }
+
+    .sheet-mask.show {
+      display: block;
+    }
+
+    .sheet {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #fff;
+      border-radius: 18px 18px 0 0;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(100%);
+      transition: transform 0.25s ease;
+      overflow: hidden;
+    }
+
+    .sheet-mask.show .sheet {
+      transform: translateY(0);
+    }
+
+    .sheet-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sheet-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .sheet-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: #f3f4f6;
+      color: var(--subtext);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .sheet-body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 14px 16px 10px;
+    }
+
+    .sheet-footer {
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line);
+      background: #fff;
+      display: flex;
+      gap: 10px;
+    }
+
+    .sheet-footer button {
+      flex: 1;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .sheet-footer .primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .sheet-footer .danger {
+      background: var(--danger-light);
+      border-color: #f3cdca;
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .confirm-mask {
+      display: none;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: min(100vw, var(--app-max-width));
+      transform: translateX(-50%);
+      padding: 24px 16px;
+      box-sizing: border-box;
+      background: rgba(15, 23, 42, 0.4);
+      z-index: 1100;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .confirm-mask.show {
+      display: flex;
+    }
+
+    .confirm-dialog {
+      width: 100%;
+      max-width: 320px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 22px 16px 16px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+      text-align: center;
+    }
+
+    .confirm-title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .confirm-desc {
+      margin-top: 6px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .confirm-actions {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .confirm-actions button {
+      flex: 1;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .confirm-actions .danger {
+      background: var(--danger-light);
+      border-color: #f3cdca;
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .confirm-actions .primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .qrcode-dialog {
+      max-width: 360px;
+      text-align: left;
+    }
+
+    .qrcode-box {
+      margin-top: 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qrcode-box img {
+      width: 220px;
+      height: 220px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .qrcode-link {
+      margin-top: 10px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--subtext);
+      word-break: break-all;
+    }
+
+    .checkin-record-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .checkin-record-item {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .checkin-record-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .checkin-record-time {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .picker-btn:disabled,
+    .text-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 10px;
+    }
+
+    .form-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+      min-width: 0;
+    }
+
+    .form-group label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .req {
+      color: var(--danger);
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .readonly {
+      background: #f8fafc;
+      color: var(--subtext);
+    }
+
+    .readonly-panel {
+      background: #f8fafc;
+    }
+
+    .readonly-panel .selected-tag {
+      background: #eef2ff;
+      color: var(--primary);
+    }
+
+    .helper-text {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .content-block {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fafbfc;
+      margin-bottom: 12px;
+    }
+
+    .content-block-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .reference-box {
+      border: 1px solid #dbe6f3;
+      background: #f7faff;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .reference-box.show {
+      display: block;
+    }
+
+    .reference-meta {
+      font-size: 12px;
+      color: var(--subtext);
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+
+    .upload-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .file-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 30px;
+      padding: 0 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .chip-remove {
+      border: none;
+      background: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 12px;
+    }
+
+    .detail-item {
+      min-width: 0;
+    }
+
+    .detail-item.full {
+      grid-column: 1 / -1;
+    }
+
+    .detail-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.7;
+      word-break: break-word;
+    }
+
+    .detail-value.multiline {
+      white-space: pre-wrap;
+    }
+
+    .detail-divider {
+      grid-column: 1 / -1;
+      border: none;
+      border-top: 1px solid var(--line-light);
+      margin: 2px 0;
+    }
+
+    .action-card {
+      padding: 14px;
+    }
+
+    .action-card + .action-card {
+      margin-top: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(84px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(12px);
+      min-width: 150px;
+      max-width: min(calc(100vw - 40px), calc(var(--app-max-width) - 40px));
+      padding: 10px 14px;
+      background: rgba(31, 41, 55, 0.92);
+      color: #fff;
+      border-radius: 999px;
+      text-align: center;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 2000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .app-fab {
+      position: fixed;
+      right: max(16px, calc((100vw - var(--app-max-width)) / 2 + 16px));
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 28px;
+      line-height: 1;
+      box-shadow: 0 10px 24px rgba(26, 58, 107, 0.22);
+      cursor: pointer;
+      z-index: 900;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      width: min(100vw, var(--app-max-width));
+      transform: translateX(-50%);
+      padding-bottom: env(safe-area-inset-bottom);
+      background: #fff;
+      border-top: 1px solid var(--line);
+      display: flex;
+      z-index: 800;
+    }
+
+    .bottom-nav button {
+      flex: 1;
+      height: 56px;
+      border: none;
+      background: #fff;
+      color: var(--subtext);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .bottom-nav button.active {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .muted-line {
+      font-size: 12px;
+      color: var(--subtext);
+      line-height: 1.6;
+    }
+
+    .header-row-single {
+      justify-content: flex-start;
+    }
+
+    .calendar-filter {
+      padding: 0 12px 12px;
+    }
+
+    .calendar-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      padding: 12px;
+    }
+
+    .calendar-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .calendar-nav {
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .calendar-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .calendar-clear {
+      border: none;
+      background: none;
+      color: var(--primary);
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .calendar-clear:disabled {
+      color: var(--muted);
+      cursor: default;
+    }
+
+    .calendar-weekdays,
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .calendar-weekdays {
+      margin-bottom: 6px;
+    }
+
+    .calendar-weekday {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .calendar-day {
+      position: relative;
+      min-height: 54px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 0;
+    }
+
+    .calendar-day-number {
+      font-size: 14px;
+      line-height: 1;
+      font-weight: 600;
+    }
+
+    .calendar-day.has-record::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 6px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #d14343;
+      transform: translateX(-50%);
+    }
+
+    .calendar-day.selected {
+      background: var(--primary-light);
+      border-color: #cddbf0;
+      color: var(--primary);
+    }
+
+    .calendar-day.today {
+      border-color: #d7dfeb;
+    }
+
+    .calendar-day.selected.has-record::after {
+      background: var(--primary);
+    }
+
+    .calendar-filter .segmented {
+      padding: 0 0 12px;
+    }
+
+    .calendar-filter-tip {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .quick-chip,
+    .picker-btn,
+    .upload-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .quick-chip.active,
+    .picker-btn.primary,
+    .upload-trigger.primary {
+      background: var(--primary-light);
+      border-color: #cddbf0;
+      color: var(--primary);
+    }
+
+    .attendee-picker {
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fbfcfd;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .selected-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 10px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 12px;
+    }
+
+    .selected-tag .remove {
+      border: none;
+      background: none;
+      color: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .selector-placeholder {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .attendee-picker-actions {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .attendee-picker-actions .helper-text {
+      margin-top: 0;
+      text-align: right;
+    }
+
+    .upload-group {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .upload-group + .upload-group {
+      margin-top: 10px;
+    }
+
+    .upload-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .upload-title {
+      min-width: 0;
+    }
+
+    .upload-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .upload-tip {
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .upload-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 24px;
+      margin-top: 0;
+    }
+
+    .upload-empty {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .attendee-sheet .sheet-body {
+      padding-top: 12px;
+    }
+
+    .person-search {
+      margin-bottom: 12px;
+    }
+
+    .tree-wrap {
+      max-height: 52vh;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 0;
+      background: #fff;
+    }
+
+    .tree-node {
+      padding: 0 12px;
+    }
+
+    .tree-row {
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .tree-row:hover {
+      background: #f8fafc;
+    }
+
+    .tree-toggle {
+      width: 14px;
+      text-align: center;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .tree-children {
+      margin-left: 22px;
+    }
+
+    .tree-empty {
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 360px) {
+      .form-grid,
+      .detail-grid,
+      .filter-box,
+      .summary-grid,
+      .meeting-item-meta {
+        grid-template-columns: 1fr;
+      }
+
+      .attendee-picker-actions,
+      .upload-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .attendee-picker-actions .helper-text {
+        text-align: left;
+      }
+
+      .form-grid .full,
+      .detail-item.full,
+      .filter-box .full {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <div class="app-header">
+      <div class="header-row">
+        <button class="header-back" type="button" aria-label="返回">‹</button>
+        <div class="header-main">
+          <div class="header-title">班前班后会</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-content">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <div class="section-title">会议筛选</div>
+          </div>
+        </div>
+        <div class="calendar-filter">
+          <div class="segmented">
+            <button type="button" id="recordTypeAll" onclick="setRecordTypeFilter('')">全部</button>
+            <button type="button" id="recordTypeBefore" onclick="setRecordTypeFilter('before')">班前会</button>
+            <button type="button" id="recordTypeAfter" onclick="setRecordTypeFilter('after')">班后会</button>
+          </div>
+          <div class="calendar-card">
+            <div class="calendar-toolbar">
+              <button class="calendar-nav" type="button" onclick="changeCalendarWeek(-1)">‹</button>
+              <div class="calendar-title" id="calendarTitle"></div>
+              <button class="calendar-nav" type="button" onclick="changeCalendarWeek(1)">›</button>
+            </div>
+            <div class="calendar-weekdays">
+              <div class="calendar-weekday">日</div>
+              <div class="calendar-weekday">一</div>
+              <div class="calendar-weekday">二</div>
+              <div class="calendar-weekday">三</div>
+              <div class="calendar-weekday">四</div>
+              <div class="calendar-weekday">五</div>
+              <div class="calendar-weekday">六</div>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+            <div class="calendar-filter-tip">
+              <button class="calendar-clear" id="calendarClearBtn" type="button" onclick="clearDateFilter()">清除筛选</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px;">
+        <div class="section-head">
+          <div>
+            <div class="section-title">会议记录</div>
+            <div class="section-desc" id="recordsSummary">本周会议记录</div>
+          </div>
+        </div>
+        <div class="meeting-list" id="recordsList"></div>
+      </div>
+    </div>
+
+    <button class="app-fab" type="button" onclick="openCreate()">+</button>
+  </div>
+
+  <div class="sheet-mask" id="formMask">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-header">
+        <div class="sheet-title" id="formTitle">新增会议</div>
+        <button class="sheet-close" type="button" onclick="closeFormSheet()">×</button>
+      </div>
+      <div class="sheet-body">
+        <input type="hidden" id="editId">
+        <input type="hidden" id="editAttendees">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label><span class="req">*</span> 会议类型</label>
+            <select class="control-select" id="editType" onchange="handleTypeChange()">
+              <option value="before">班前会</option>
+              <option value="after">班后会</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label><span class="req">*</span> 日期</label>
+            <input class="control" type="date" id="editDate">
+          </div>
+          <div class="form-group">
+            <label>时间</label>
+            <input class="control" type="time" id="editTime">
+          </div>
+          <div class="form-group">
+            <label><span class="req">*</span> 班次</label>
+            <select class="control-select" id="editShift"></select>
+          </div>
+          <div class="form-group">
+            <label><span class="req">*</span> 班组</label>
+            <input class="control" type="text" id="editTeam" placeholder="请输入班组名称">
+          </div>
+          <div class="form-group full">
+            <label>记录人</label>
+            <input class="control readonly" type="text" id="editRecorder" readonly>
+          </div>
+          <div class="form-group full">
+            <label><span class="req">*</span> 参会人员</label>
+            <div class="attendee-picker" id="selectedAttendees"></div>
+            <div class="attendee-picker-actions">
+              <button class="picker-btn primary" type="button" onclick="openAttendeeSelector()">选择人员</button>
+              <span class="helper-text" id="attendeeHint">未选择参会人员</span>
+            </div>
+            <input type="hidden" id="editAttendeeIds">
+          </div>
+          <div class="form-group full">
+            <label>实到人员</label>
+            <div class="attendee-picker readonly-panel" id="actualAttendeesReadonly"></div>
+            <div class="attendee-picker-actions">
+              <button class="picker-btn" type="button" id="checkinQrEntryBtn" onclick="openCheckinQrFromForm()">签到二维码</button>
+              <span class="helper-text" id="actualAttendeeHint">请先提交会议，再生成签到二维码</span>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label>引用历史内容</label>
+            <select class="control-select" id="workReferenceSelect" onchange="applyWorkReference(this.value)"></select>
+            <div class="helper-text" id="referenceTip">可选择历史记录作为本次会议参考</div>
+            <div class="reference-box" id="referenceBox"></div>
+          </div>
+        </div>
+
+        <div id="beforeFields" class="content-block">
+          <div class="content-block-title">班前会内容</div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label><span class="req">*</span> 工作安排</label>
+            <textarea class="control-textarea" id="editWorkPlan" placeholder="请输入本班工作安排、人员分工等"></textarea>
+          </div>
+        </div>
+
+        <div id="afterFields" class="content-block" style="display:none;">
+          <div class="content-block-title">班后会内容</div>
+          <div class="form-group">
+            <label><span class="req">*</span> 工作总结</label>
+            <textarea class="control-textarea" id="editWorkSummary" placeholder="请输入本班工作完成情况、结果总结等"></textarea>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label><span class="req">*</span> 待办事项</label>
+            <textarea class="control-textarea" id="editTodoItems" placeholder="请输入下一个班次需要继续跟进的待办事项"></textarea>
+          </div>
+        </div>
+
+        <div class="content-block">
+          <div class="content-block-title">存在问题与备注</div>
+          <div class="form-group">
+            <label>存在问题</label>
+            <textarea class="control-textarea" id="editIssues" placeholder="请输入本班存在的问题、隐患及处理情况"></textarea>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>备注说明</label>
+            <textarea class="control-textarea" id="editNotes" placeholder="请输入其他需要记录的信息"></textarea>
+          </div>
+        </div>
+
+        <div class="content-block">
+          <div class="content-block-title">会议附件</div>
+          <div class="upload-group">
+            <div class="upload-header">
+              <div class="upload-title">
+                <div class="upload-label">会议现场照片</div>
+                <div class="upload-tip">支持多张图片，保留文件名用于展示</div>
+              </div>
+              <button class="upload-trigger" type="button" onclick="triggerFileInput('photoInput')">选择</button>
+            </div>
+            <input type="file" id="photoInput" accept="image/*" multiple style="display:none" onchange="handleFileSelect('photo', this.files)">
+            <div class="upload-list" id="photoList"></div>
+          </div>
+          <div class="upload-group">
+            <div class="upload-header">
+              <div class="upload-title">
+                <div class="upload-label">会议录屏文件</div>
+                <div class="upload-tip">可补充交班录屏、屏幕录制等文件</div>
+              </div>
+              <button class="upload-trigger" type="button" onclick="triggerFileInput('recordingInput')">选择</button>
+            </div>
+            <input type="file" id="recordingInput" accept="video/*,.mp4,.mov,.avi,.mkv" multiple style="display:none" onchange="handleFileSelect('recording', this.files)">
+            <div class="upload-list" id="recordingList"></div>
+          </div>
+          <div class="upload-group" style="margin-bottom:0;">
+            <div class="upload-header">
+              <div class="upload-title">
+                <div class="upload-label">现场视频</div>
+                <div class="upload-tip">用于留存现场操作或异常情况视频</div>
+              </div>
+              <button class="upload-trigger" type="button" onclick="triggerFileInput('videoInput')">选择</button>
+            </div>
+            <input type="file" id="videoInput" accept="video/*" multiple style="display:none" onchange="handleFileSelect('video', this.files)">
+            <div class="upload-list" id="videoList"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sheet-footer">
+        <button type="button" onclick="closeFormSheet()">取消</button>
+        <button class="primary" type="button" onclick="saveMeeting()">提交</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-mask" id="detailMask">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-header">
+        <div class="sheet-title">会议详情</div>
+        <button class="sheet-close" type="button" onclick="closeDetailSheet()">×</button>
+      </div>
+      <div class="sheet-body" id="detailBody"></div>
+      <div class="sheet-footer">
+        <button class="danger" type="button" onclick="deleteCurrentMeeting()">删除</button>
+        <button type="button" onclick="openCurrentMeetingQr()">签到二维码</button>
+        <button class="primary" type="button" onclick="editCurrentMeeting()">编辑</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-mask" id="attendeeMask">
+    <div class="sheet attendee-sheet" onclick="event.stopPropagation()">
+      <div class="sheet-header">
+        <div class="sheet-title">选择参会人员</div>
+        <button class="sheet-close" type="button" onclick="closeAttendeeSelector()">×</button>
+      </div>
+      <div class="sheet-body">
+        <div class="person-search">
+          <input class="control" type="text" id="personSearchInput" placeholder="搜索公司、部门或人员" oninput="renderPersonnelTree(this.value.trim())">
+        </div>
+        <div class="tree-wrap" id="personnelTree"></div>
+      </div>
+      <div class="sheet-footer">
+        <button type="button" onclick="closeAttendeeSelector()">取消</button>
+        <button class="primary" type="button" onclick="confirmAttendeeSelection()">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="confirm-mask" id="deleteConfirmMask" onclick="closeDeleteConfirm()">
+    <div class="confirm-dialog" onclick="event.stopPropagation()">
+      <div class="confirm-title" id="deleteConfirmTitle">确认删除班后会记录吗？</div>
+      <div class="confirm-desc" id="deleteConfirmDesc">删除后不可恢复</div>
+      <div class="confirm-actions">
+        <button type="button" onclick="closeDeleteConfirm()">取消</button>
+        <button class="danger" type="button" onclick="confirmDeleteMeeting()">确认删除</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="confirm-mask" id="checkinQrMask" onclick="closeCheckinQr()">
+    <div class="confirm-dialog qrcode-dialog" onclick="event.stopPropagation()">
+      <div class="confirm-title">签到二维码</div>
+      <div class="confirm-desc" id="checkinQrDesc">请选择会议后查看二维码</div>
+      <div class="qrcode-box">
+        <img id="checkinQrImage" alt="签到二维码">
+      </div>
+      <div class="confirm-actions">
+        <button class="primary" type="button" onclick="closeCheckinQr()">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "mine_meetings_v2";
+    const LEGACY_STORAGE_KEY = "mineMeetings";
+    const CURRENT_OPERATOR = "管理员";
+    const SHIFT_OPTIONS = ["", "早班", "中班", "夜班", "甲班", "乙班"];
+    const PERSONNEL_TREE = [
+      {
+        id: "company-1",
+        name: "湖北联投矿业有限公司",
+        departments: [
+          {
+            id: "dept-1",
+            name: "采矿一部",
+            persons: [
+              { id: "person-1", name: "张三" },
+              { id: "person-2", name: "李四" },
+              { id: "person-3", name: "王五" }
+            ]
+          },
+          {
+            id: "dept-2",
+            name: "机电班",
+            persons: [
+              { id: "person-4", name: "赵六" },
+              { id: "person-5", name: "钱七" },
+              { id: "person-6", name: "孙八" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "company-2",
+        name: "湖北神农投资集团有限公司",
+        departments: [
+          {
+            id: "dept-3",
+            name: "通风队",
+            persons: [
+              { id: "person-7", name: "周九" },
+              { id: "person-8", name: "吴十" },
+              { id: "person-9", name: "李一" },
+              { id: "person-10", name: "刘二" }
+            ]
+          },
+          {
+            id: "dept-4",
+            name: "爆破队",
+            persons: [
+              { id: "person-11", name: "郑强" },
+              { id: "person-12", name: "冯刚" },
+              { id: "person-13", name: "陈三" },
+              { id: "person-14", name: "周四" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "company-3",
+        name: "云南郭联赛湾磷矿项目部",
+        departments: [
+          {
+            id: "dept-5",
+            name: "中控值班室",
+            persons: [
+              { id: "person-15", name: "陈晨" },
+              { id: "person-16", name: "刘峰" }
+            ]
+          },
+          {
+            id: "dept-6",
+            name: "安全管理部",
+            persons: [
+              { id: "person-17", name: "黄敏" },
+              { id: "person-18", name: "何亮" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    let allMeetings = [];
+    let currentTab = "before";
+    let currentDetailId = "";
+    let currentCalendarWeek = "";
+    let currentRecordType = "";
+    let selectedFilterDate = "";
+    let toastTimer = null;
+    let pendingDeleteMeetingId = "";
+    let selectedFiles = { photo: [], recording: [], video: [] };
+    let selectedAttendeeIds = [];
+    let draftAttendeeIds = [];
+
+    function escapeHtml(text = "") {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function today() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function nowTime() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function uniqueOptions(values = []) {
+      return [...new Set(values.filter(Boolean))];
+    }
+
+    function formatDateText(dateStr) {
+      if (!dateStr) return "-";
+      const current = today();
+      if (dateStr === current) return `${dateStr} · 今天`;
+      return dateStr;
+    }
+
+    function getDateString(date) {
+      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+    }
+
+    function addDays(dateStr, offset) {
+      const date = new Date(`${dateStr}T00:00:00`);
+      date.setDate(date.getDate() + offset);
+      return getDateString(date);
+    }
+
+    function getWeekStart(dateStr) {
+      const date = new Date(`${dateStr}T00:00:00`);
+      date.setDate(date.getDate() - date.getDay());
+      return getDateString(date);
+    }
+
+    function getWeekRangeText(weekStartStr) {
+      const start = new Date(`${weekStartStr}T00:00:00`);
+      const end = new Date(`${addDays(weekStartStr, 6)}T00:00:00`);
+      return `${start.getFullYear()}年${String(start.getMonth() + 1).padStart(2, "0")}月${String(start.getDate()).padStart(2, "0")}日 - ${String(end.getMonth() + 1).padStart(2, "0")}月${String(end.getDate()).padStart(2, "0")}日`;
+    }
+
+    function formatFilterDateLabel(dateStr) {
+      if (!dateStr) return "全部日期";
+      const date = new Date(`${dateStr}T00:00:00`);
+      if (Number.isNaN(date.getTime())) return dateStr;
+      const week = ["日", "一", "二", "三", "四", "五", "六"][date.getDay()];
+      return `${dateStr}（周${week}）`;
+    }
+
+    function splitNames(text = "") {
+      return String(text).split(/[、,，\n]+/).map(item => item.trim()).filter(Boolean);
+    }
+
+    function uniqueList(values = []) {
+      return [...new Set((values || []).filter(Boolean))];
+    }
+
+    function formatCheckinTime(dateTime) {
+      if (!dateTime) return "签到时间未记录";
+      const d = new Date(dateTime);
+      if (Number.isNaN(d.getTime())) return "签到时间未记录";
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function normalizeCheckInRecords(records = []) {
+      const map = new Map();
+      (Array.isArray(records) ? records : []).forEach(record => {
+        if (!record || !record.personId) return;
+        map.set(record.personId, {
+          personId: record.personId,
+          personName: record.personName || findPersonById(record.personId)?.name || "",
+          checkInTime: record.checkInTime || ""
+        });
+      });
+      return [...map.values()];
+    }
+
+    function getActualAttendeeNames(meeting = {}) {
+      if (Array.isArray(meeting.actualAttendeeIds) && meeting.actualAttendeeIds.length) {
+        const names = meeting.actualAttendeeIds.map(id => findPersonById(id)?.name).filter(Boolean);
+        if (names.length) return names;
+      }
+      return splitNames(meeting.actualAttendees || "");
+    }
+
+    function getActualAttendeeCount(meeting = {}) {
+      if (Array.isArray(meeting.actualAttendeeIds) && meeting.actualAttendeeIds.length) return meeting.actualAttendeeIds.length;
+      return splitNames(meeting.actualAttendees || "").length;
+    }
+
+    function buildActualAttendeeSummary(meeting = {}, emptyText = "暂无签到") {
+      const names = getActualAttendeeNames(meeting);
+      return names.length ? `${names.join("、")}（共 ${names.length} 人）` : emptyText;
+    }
+
+    function buildActualAttendeeDetail(meeting = {}) {
+      const records = normalizeCheckInRecords(meeting.checkInRecords || []);
+      if (records.length) {
+        return `<div class="checkin-record-list">${records.map(record => `
+          <div class="checkin-record-item">
+            <div class="checkin-record-name">${escapeHtml(record.personName || findPersonById(record.personId)?.name || "未命名人员")}</div>
+            <div class="checkin-record-time">${escapeHtml(formatCheckinTime(record.checkInTime))}</div>
+          </div>
+        `).join("")}</div>`;
+      }
+      const summary = buildActualAttendeeSummary(meeting, "");
+      return summary ? escapeHtml(summary) : "";
+    }
+
+    function buildCheckinQrPayload(meeting = {}) {
+      return JSON.stringify({
+        meetingId: meeting.id || "",
+        checkInToken: meeting.checkInToken || (meeting.id ? `${meeting.id}-checkin` : ""),
+        date: meeting.date || "",
+        time: meeting.time || "",
+        shift: meeting.shift || "",
+        meetingType: meeting.type === "after" ? "班后会" : "班前会",
+        team: meeting.team || ""
+      });
+    }
+
+    function buildCheckinQrDesc(meeting = {}) {
+      const parts = [
+        meeting.date || "",
+        meeting.time || "",
+        meeting.shift || "",
+        meeting.type === "after" ? "班后会" : "班前会",
+        meeting.team ? `班组：${meeting.team}` : ""
+      ].filter(Boolean);
+      return parts.length ? `${parts.join(" ")}，请扫码签到` : "请扫码签到";
+    }
+
+    function findCompanyById(companyId) {
+      return PERSONNEL_TREE.find(company => company.id === companyId);
+    }
+
+    function findDepartmentById(deptId) {
+      for (const company of PERSONNEL_TREE) {
+        const dept = company.departments.find(item => item.id === deptId);
+        if (dept) return dept;
+      }
+      return null;
+    }
+
+    function findPersonById(personId) {
+      for (const company of PERSONNEL_TREE) {
+        for (const dept of company.departments) {
+          const person = dept.persons.find(item => item.id === personId);
+          if (person) return { ...person, companyName: company.name, departmentName: dept.name };
+        }
+      }
+      return null;
+    }
+
+    function inferAttendeeIdsFromNames(text) {
+      const names = splitNames(text);
+      if (!names.length) return [];
+      return PERSONNEL_TREE.flatMap(company => company.departments.flatMap(dept => dept.persons))
+        .filter(person => names.includes(person.name))
+        .map(person => person.id);
+    }
+
+    function getAttendeeCount(meeting) {
+      if (Array.isArray(meeting.attendeeIds) && meeting.attendeeIds.length) return meeting.attendeeIds.length;
+      return splitNames(meeting.attendees).length;
+    }
+
+    function normalizeMeeting(meeting = {}) {
+      const type = meeting.type === "after" ? "after" : "before";
+      const id = meeting.id || `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+      const attendeeIds = Array.isArray(meeting.attendeeIds)
+        ? uniqueList(meeting.attendeeIds)
+        : (typeof meeting.attendeeIds === "string" && meeting.attendeeIds
+          ? uniqueList(meeting.attendeeIds.split(","))
+          : inferAttendeeIdsFromNames(meeting.attendees || ""));
+      const workPlan = meeting.workPlan || (type === "before" ? (meeting.work || meeting.workArrangement || "") : "");
+      const workSummary = meeting.workSummary || (type === "after" ? (meeting.work || meeting.workArrangement || "") : "");
+      const todoItems = meeting.todoItems || "";
+      const checkInRecords = normalizeCheckInRecords(meeting.checkInRecords || []);
+      const actualAttendeeIds = uniqueList([
+        ...(Array.isArray(meeting.actualAttendeeIds)
+          ? meeting.actualAttendeeIds
+          : (typeof meeting.actualAttendeeIds === "string" && meeting.actualAttendeeIds
+            ? meeting.actualAttendeeIds.split(",")
+            : inferAttendeeIdsFromNames(meeting.actualAttendees || ""))),
+        ...checkInRecords.map(record => record.personId)
+      ]).filter(personId => !attendeeIds.length || attendeeIds.includes(personId));
+      const actualAttendees = meeting.actualAttendees || actualAttendeeIds.map(personId => findPersonById(personId)?.name).filter(Boolean).join("、");
+
+      return {
+        ...meeting,
+        id,
+        type,
+        date: meeting.date || today(),
+        time: meeting.time || "",
+        shift: meeting.shift || meeting.time || "",
+        team: meeting.team || "",
+        recorder: meeting.recorder || CURRENT_OPERATOR,
+        attendees: meeting.attendees || "",
+        attendeeIds,
+        actualAttendeeIds,
+        actualAttendees,
+        checkInRecords,
+        checkInToken: meeting.checkInToken || `${id}-checkin`,
+        workPlan,
+        workSummary,
+        todoItems,
+        work: type === "before" ? workPlan : workSummary,
+        workReferenceId: meeting.workReferenceId || "",
+        workReferenceLabel: meeting.workReferenceLabel || "",
+        referenceContentLabel: meeting.referenceContentLabel || "",
+        referenceContent: meeting.referenceContent || "",
+        issues: meeting.issues || "",
+        notes: meeting.notes || "",
+        photos: Array.isArray(meeting.photos) ? meeting.photos : [],
+        recordings: Array.isArray(meeting.recordings) ? meeting.recordings : [],
+        videos: Array.isArray(meeting.videos) ? meeting.videos : [],
+        createdAt: meeting.createdAt || new Date().toISOString(),
+        updatedAt: meeting.updatedAt || meeting.createdAt || new Date().toISOString()
+      };
+    }
+
+    function mapLegacyMeeting(meeting = {}) {
+      const legacyType = meeting.type === "evening" ? "after" : "before";
+      return normalizeMeeting({
+        id: meeting.id,
+        type: legacyType,
+        date: meeting.date,
+        time: "",
+        shift: meeting.time || "",
+        team: meeting.team || "",
+        recorder: meeting.recorder || CURRENT_OPERATOR,
+        attendees: meeting.attendees || "",
+        workPlan: legacyType === "before" ? (meeting.workArrangement || meeting.work || "") : "",
+        workSummary: legacyType === "after" ? (meeting.workArrangement || meeting.work || "") : "",
+        todoItems: legacyType === "after" ? (meeting.todoItems || "") : "",
+        issues: meeting.issues || meeting.safetyMatters || "",
+        notes: meeting.notes || "",
+        createdAt: meeting.createdAt || new Date().toISOString(),
+        updatedAt: meeting.updatedAt || meeting.createdAt || new Date().toISOString()
+      });
+    }
+
+    function loadData() {
+      try {
+        const latest = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        if (Array.isArray(latest) && latest.length) return latest.map(normalizeMeeting);
+        const legacy = JSON.parse(localStorage.getItem(LEGACY_STORAGE_KEY) || "[]");
+        if (Array.isArray(legacy) && legacy.length) {
+          const mapped = legacy.map(mapLegacyMeeting);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(mapped));
+          return mapped;
+        }
+        return [];
+      } catch (error) {
+        console.error(error);
+        return [];
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(allMeetings.map(normalizeMeeting)));
+    }
+
+    function buildReferenceOptionLabel(meeting) {
+      return `${meeting.date || "-"} ${meeting.shift || "-"} / 班组：${meeting.team || "-"} / ${meeting.recorder || CURRENT_OPERATOR}`;
+    }
+
+    function getReferenceConfig(type) {
+      return type === "before"
+        ? {
+            sourceType: "after",
+            placeholder: "引用班后会待办事项（可选）",
+            tip: "可选择历史班后会待办事项并直接带入工作安排",
+            emptyTip: "暂无可引用的班后会待办事项",
+            contentLabel: "班后会待办事项"
+          }
+        : {
+            sourceType: "before",
+            placeholder: "引用班前会工作安排（可选）",
+            tip: "可选择历史班前会工作安排并直接带入工作总结",
+            emptyTip: "暂无可引用的班前会工作安排",
+            contentLabel: "班前会工作安排"
+          };
+    }
+
+    function getReferenceContentForFormType(type, meeting) {
+      return type === "before"
+        ? (meeting.todoItems || "")
+        : (meeting.workPlan || meeting.work || "");
+    }
+
+    function getReferenceSourceLabel(meeting) {
+      if (meeting.workReferenceLabel) return meeting.workReferenceLabel;
+      if (!meeting.workReferenceId) return "";
+      const refMeeting = allMeetings.find(item => item.id === meeting.workReferenceId);
+      const config = getReferenceConfig(meeting.type);
+      return refMeeting
+        ? `${meeting.referenceContentLabel || config.contentLabel}｜${buildReferenceOptionLabel(refMeeting)}`
+        : `${meeting.referenceContentLabel || config.contentLabel}｜原引用记录已不存在`;
+    }
+
+    function renderShiftOptions() {
+      const editShift = document.getElementById("editShift");
+      editShift.innerHTML = SHIFT_OPTIONS.map((item, index) => `<option value="${escapeHtml(item)}">${index === 0 ? "请选择班次" : escapeHtml(item)}</option>`).join("");
+    }
+
+    function ensureDemoData() {
+      if (allMeetings.length) return;
+      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      allMeetings = [
+        {
+          id: "app-demo-1",
+          type: "before",
+          date: today(),
+          time: "07:30",
+          shift: "早班",
+          team: "采矿一班",
+          recorder: "管理员",
+          attendees: "张三、李四、王五、赵六",
+          actualAttendeeIds: ["person-1", "person-2", "person-4"],
+          actualAttendees: "张三、李四、赵六",
+          checkInRecords: [
+            { personId: "person-1", personName: "张三", checkInTime: new Date(Date.now() - 3600000).toISOString() },
+            { personId: "person-2", personName: "李四", checkInTime: new Date(Date.now() - 3300000).toISOString() },
+            { personId: "person-4", personName: "赵六", checkInTime: new Date(Date.now() - 3000000).toISOString() }
+          ],
+          workPlan: "完成 1 号采区巡检，确认设备状态，组织当班作业分工。",
+          workReferenceId: "app-demo-4",
+          workReferenceLabel: `班后会待办事项｜${yesterday} 早班 / 班组：采矿一班 / 管理员`,
+          referenceContentLabel: "班后会待办事项",
+          referenceContent: "完成 1 号采区巡检，确认设备状态，组织当班作业分工。",
+          issues: "3 号通道需继续复查。",
+          notes: "作业前再次强调现场确认。",
+          photos: ["点名现场.jpg"],
+          recordings: [],
+          videos: [],
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        },
+        {
+          id: "app-demo-2",
+          type: "after",
+          date: today(),
+          time: "16:30",
+          shift: "早班",
+          team: "采矿一班",
+          recorder: "管理员",
+          attendees: "张三、李四、王五、赵六",
+          workSummary: "完成 1 号采区推进 4.8 米，设备点检和主通道巡查已完成。",
+          todoItems: "1. 夜班继续处理 3 号通道渗水点；2. 复核支护情况；3. 跟进设备试运行。",
+          workReferenceId: "app-demo-1",
+          workReferenceLabel: `班前会工作安排｜${today()} 早班 / 班组：采矿一班 / 管理员`,
+          referenceContentLabel: "班前会工作安排",
+          referenceContent: "完成 1 号采区推进 4.8 米，设备点检和主通道巡查已完成。",
+          issues: "局部通道需安排复查。",
+          notes: "整体推进正常。",
+          photos: ["现场照片.jpg"],
+          recordings: ["交班录屏.mp4"],
+          videos: [],
+          createdAt: new Date(Date.now() - 1000).toISOString(),
+          updatedAt: new Date(Date.now() - 1000).toISOString()
+        },
+        {
+          id: "app-demo-3",
+          type: "before",
+          date: yesterday,
+          time: "07:20",
+          shift: "早班",
+          team: "爆破二班",
+          recorder: "管理员",
+          attendees: "李一、刘二、陈三、周四",
+          workPlan: "完成 2 号采面爆破准备工作，并安排爆后通道初检。",
+          issues: "无",
+          notes: "严格按流程作业。",
+          photos: [],
+          recordings: [],
+          videos: [],
+          createdAt: new Date(Date.now() - 86400000).toISOString(),
+          updatedAt: new Date(Date.now() - 86400000).toISOString()
+        },
+        {
+          id: "app-demo-4",
+          type: "after",
+          date: yesterday,
+          time: "16:15",
+          shift: "早班",
+          team: "采矿一班",
+          recorder: "管理员",
+          attendees: "李一、刘二、陈三、周四",
+          workSummary: "完成爆破后装载，主通道浮石清理 80%。",
+          todoItems: "1. 复查 3 号通道渗水点；2. 继续清理主通道浮石；3. 复位设备后恢复运行。",
+          issues: "主通道清障进度需跟进。",
+          notes: "下班前已完成现场交接。",
+          photos: [],
+          recordings: [],
+          videos: [],
+          createdAt: new Date(Date.now() - 85000000).toISOString(),
+          updatedAt: new Date(Date.now() - 85000000).toISOString()
+        }
+      ].map(normalizeMeeting);
+      saveData();
+    }
+
+    function updateCurrentDate() {
+      const now = new Date();
+      const text = now.toLocaleDateString("zh-CN", { year: "numeric", month: "2-digit", day: "2-digit", weekday: "long" });
+      const currentDateText = document.getElementById("currentDateText");
+      if (currentDateText) currentDateText.textContent = text;
+    }
+
+    function formatTimeText(dateTime) {
+      if (!dateTime) return "-";
+      const d = new Date(dateTime);
+      if (Number.isNaN(d.getTime())) return "-";
+      return `${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function getMeetingPreview(meeting) {
+      if (meeting.type === "before") return meeting.workPlan || "未填写工作安排";
+      return meeting.todoItems || "未填写待办事项";
+    }
+
+    function buildMeetingCard(meeting) {
+      const typeLabel = meeting.type === "before" ? "班前会" : "班后会";
+      const previewLabel = meeting.type === "before" ? "工作安排" : "待办事项";
+      const actualSummary = buildActualAttendeeSummary(meeting, "暂无签到人员");
+
+      return `
+        <div class="meeting-item ${meeting.type}">
+          <div class="meeting-item-header">
+            <div class="meeting-item-title">
+              <span class="type-tag ${meeting.type}">${typeLabel}</span>
+            </div>
+            <div class="meeting-item-meta">
+              <div class="meeting-item-field">
+                <div class="meeting-item-label">日期</div>
+                <div class="meeting-item-value">${escapeHtml(formatDateText(meeting.date))}</div>
+              </div>
+              <div class="meeting-item-field">
+                <div class="meeting-item-label">班次</div>
+                <div class="meeting-item-value">${escapeHtml(meeting.shift || "未填写")}</div>
+              </div>
+              <div class="meeting-item-field">
+                <div class="meeting-item-label">班组</div>
+                <div class="meeting-item-value">${escapeHtml(meeting.team || "未填写")}</div>
+              </div>
+              <div class="meeting-item-field">
+                <div class="meeting-item-label">记录人</div>
+                <div class="meeting-item-value">${escapeHtml(meeting.recorder || CURRENT_OPERATOR)}</div>
+              </div>
+            </div>
+          </div>
+          <div class="meeting-item-body">
+            <div class="preview-label">${previewLabel}</div>
+            <div class="preview-block">${escapeHtml(getMeetingPreview(meeting))}</div>
+            <div class="preview-label">实到人员</div>
+            <div class="preview-block compact">${escapeHtml(actualSummary)}</div>
+          </div>
+          <div class="meeting-item-actions">
+            <button class="text-btn" type="button" onclick="openDetail('${meeting.id}')">查看</button>
+            <button class="text-btn primary" type="button" onclick="openEdit('${meeting.id}')">编辑</button>
+            <button class="text-btn danger" type="button" onclick="deleteMeeting('${meeting.id}')">删除</button>
+            <button class="text-btn" type="button" onclick="openCheckinQr('${meeting.id}')">签到二维码</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function getCurrentWeekStart() {
+      return currentCalendarWeek || getWeekStart(today());
+    }
+
+    function isDateInCurrentWeek(dateStr) {
+      if (!dateStr) return false;
+      const weekStart = getCurrentWeekStart();
+      const weekEnd = addDays(weekStart, 6);
+      return dateStr >= weekStart && dateStr <= weekEnd;
+    }
+
+    function getCurrentRecordTypeLabel() {
+      return currentRecordType === "before" ? "班前会" : currentRecordType === "after" ? "班后会" : "";
+    }
+
+    function setRecordTypeFilter(type) {
+      currentRecordType = type;
+      selectedFilterDate = "";
+      renderAll();
+    }
+
+    function renderRecordTypeFilter() {
+      const states = [
+        ["recordTypeAll", !currentRecordType],
+        ["recordTypeBefore", currentRecordType === "before"],
+        ["recordTypeAfter", currentRecordType === "after"]
+      ];
+      states.forEach(([id, active]) => {
+        const button = document.getElementById(id);
+        if (!button) return;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    }
+
+    function getFilteredRecords() {
+      return allMeetings
+        .filter(item => isDateInCurrentWeek(item.date))
+        .filter(item => !currentRecordType || item.type === currentRecordType)
+        .filter(item => !selectedFilterDate || item.date === selectedFilterDate)
+        .sort((a, b) => {
+          const aDateTime = new Date(`${a.date || "1970-01-01"}T${a.time || "00:00"}`).getTime();
+          const bDateTime = new Date(`${b.date || "1970-01-01"}T${b.time || "00:00"}`).getTime();
+          return bDateTime - aDateTime || new Date(b.updatedAt) - new Date(a.updatedAt);
+        });
+    }
+
+    function updateRecordSummary(data) {
+      const summary = document.getElementById("recordsSummary");
+      const scopeLabel = selectedFilterDate ? formatFilterDateLabel(selectedFilterDate) : getWeekRangeText(getCurrentWeekStart());
+      const typeLabel = getCurrentRecordTypeLabel();
+      const prefix = typeLabel ? `${scopeLabel} · ${typeLabel}` : scopeLabel;
+      summary.textContent = data.length ? `${prefix} 共 ${data.length} 条会议记录` : `${prefix} 暂无会议记录`;
+    }
+
+    function renderRecordsList() {
+      const list = document.getElementById("recordsList");
+      const data = getFilteredRecords();
+      const typeLabel = getCurrentRecordTypeLabel();
+
+      updateRecordSummary(data);
+      if (!data.length) {
+        const emptyLabel = selectedFilterDate ? "所选日期" : "当前周";
+        list.innerHTML = `<div class="plain-empty">${emptyLabel}${typeLabel ? `${typeLabel}` : ""}暂无会议记录，点击右下角新增。</div>`;
+        return;
+      }
+
+      list.innerHTML = data.map(item => buildMeetingCard(item)).join("");
+    }
+
+    function filterRecords() {
+      renderRecordsList();
+    }
+
+    function getMeetingDateSet() {
+      return new Set(
+        allMeetings
+          .filter(item => isDateInCurrentWeek(item.date))
+          .filter(item => !currentRecordType || item.type === currentRecordType)
+          .map(item => item.date)
+          .filter(Boolean)
+      );
+    }
+
+    function hasActiveFilterSelection() {
+      return Boolean(selectedFilterDate || currentRecordType || getCurrentWeekStart() !== getWeekStart(today()));
+    }
+
+    function updateSelectedDateText() {
+      const clearButton = document.getElementById("calendarClearBtn");
+      if (!clearButton) return;
+      clearButton.disabled = !hasActiveFilterSelection();
+    }
+
+    function renderCalendar() {
+      const title = document.getElementById("calendarTitle");
+      const grid = document.getElementById("calendarGrid");
+      const weekStart = getCurrentWeekStart();
+      const dateSet = getMeetingDateSet();
+      const todayStr = today();
+      title.textContent = getWeekRangeText(weekStart);
+
+      const cells = [];
+      for (let index = 0; index < 7; index += 1) {
+        const dateStr = addDays(weekStart, index);
+        const current = new Date(`${dateStr}T00:00:00`);
+        const classes = ["calendar-day"];
+        if (dateStr === todayStr) classes.push("today");
+        if (dateStr === selectedFilterDate) classes.push("selected");
+        if (dateSet.has(dateStr)) classes.push("has-record");
+        cells.push(`
+          <button class="${classes.join(" ")}" type="button" onclick="pickFilterDate('${dateStr}')">
+            <span class="calendar-day-number">${current.getDate()}</span>
+          </button>
+        `);
+      }
+
+      grid.innerHTML = cells.join("");
+      updateSelectedDateText();
+    }
+
+    function pickFilterDate(dateStr) {
+      selectedFilterDate = dateStr;
+      currentCalendarWeek = getWeekStart(dateStr);
+      renderAll();
+    }
+
+    function clearDateFilter() {
+      if (!hasActiveFilterSelection()) {
+        updateSelectedDateText();
+        return;
+      }
+      selectedFilterDate = "";
+      currentRecordType = "";
+      currentCalendarWeek = getWeekStart(today());
+      renderAll();
+    }
+
+    function changeCalendarWeek(offset) {
+      const baseWeek = getCurrentWeekStart();
+      currentCalendarWeek = addDays(baseWeek, offset * 7);
+      selectedFilterDate = "";
+      renderAll();
+    }
+
+    function openMask(id) {
+      document.getElementById(id).classList.add("show");
+    }
+
+    function closeMask(id) {
+      document.getElementById(id).classList.remove("show");
+    }
+
+    function closeFormSheet() {
+      closeMask("formMask");
+    }
+
+    function closeDetailSheet() {
+      closeMask("detailMask");
+      currentDetailId = "";
+    }
+
+    function closeAttendeeSelector() {
+      closeMask("attendeeMask");
+    }
+
+    function getPersonIdsByCompany(companyId) {
+      const company = findCompanyById(companyId);
+      return company ? company.departments.flatMap(dept => dept.persons.map(person => person.id)) : [];
+    }
+
+    function getPersonIdsByDepartment(deptId) {
+      const dept = findDepartmentById(deptId);
+      return dept ? dept.persons.map(person => person.id) : [];
+    }
+
+    function getSelectedAttendeeNames() {
+      return selectedAttendeeIds.map(id => findPersonById(id)?.name).filter(Boolean);
+    }
+
+    function syncAttendeeFields() {
+      const names = getSelectedAttendeeNames();
+      document.getElementById("editAttendees").value = names.join("、");
+      document.getElementById("editAttendeeIds").value = selectedAttendeeIds.join(",");
+    }
+
+    function renderSelectedAttendees() {
+      const container = document.getElementById("selectedAttendees");
+      const names = getSelectedAttendeeNames();
+      container.innerHTML = names.length
+        ? names.map((name, index) => `<span class="selected-tag">${escapeHtml(name)}<button class="remove" type="button" onclick="removeAttendee('${selectedAttendeeIds[index]}')">×</button></span>`).join("")
+        : '<span class="selector-placeholder">请先通过人员选择器勾选参会人员</span>';
+      syncAttendeeFields();
+      updateAttendeeHint();
+    }
+
+    function updateAttendeeHint() {
+      const total = getSelectedAttendeeNames().length;
+      document.getElementById("attendeeHint").textContent = total ? `已选择 ${total} 人` : "未选择参会人员";
+    }
+
+    function renderActualAttendeeReadonly(meeting = null) {
+      const container = document.getElementById("actualAttendeesReadonly");
+      const hint = document.getElementById("actualAttendeeHint");
+      const button = document.getElementById("checkinQrEntryBtn");
+      const names = meeting ? getActualAttendeeNames(meeting) : [];
+      container.innerHTML = names.length
+        ? names.map(name => `<span class="selected-tag">${escapeHtml(name)}</span>`).join("")
+        : '<span class="selector-placeholder">暂无扫码签到人员</span>';
+      if (!meeting || !meeting.id) {
+        button.disabled = true;
+        hint.textContent = "请先提交会议，再生成签到二维码";
+        return;
+      }
+      button.disabled = false;
+      hint.textContent = names.length ? `已签到 ${names.length} 人，实到人员不可编辑` : "可生成签到二维码，供现有扫码签到体系使用";
+    }
+
+    function openCheckinQrFromForm() {
+      const meetingId = document.getElementById("editId").value;
+      if (!meetingId) {
+        showToast("请先提交会议，再生成签到二维码");
+        return;
+      }
+      openCheckinQr(meetingId);
+    }
+
+    function removeAttendee(personId) {
+      selectedAttendeeIds = selectedAttendeeIds.filter(id => id !== personId);
+      renderSelectedAttendees();
+    }
+
+    function filterPersonnelTree(keyword) {
+      if (!keyword) return PERSONNEL_TREE;
+      const lowerKeyword = keyword.toLowerCase();
+      return PERSONNEL_TREE.map(company => {
+        const companyMatched = company.name.toLowerCase().includes(lowerKeyword);
+        const departments = company.departments.map(dept => {
+          const deptMatched = dept.name.toLowerCase().includes(lowerKeyword);
+          const persons = dept.persons.filter(person => companyMatched || deptMatched || person.name.toLowerCase().includes(lowerKeyword));
+          return companyMatched || deptMatched || persons.length ? { ...dept, persons: companyMatched || deptMatched ? dept.persons : persons } : null;
+        }).filter(Boolean);
+        return companyMatched || departments.length ? { ...company, departments: companyMatched ? company.departments : departments } : null;
+      }).filter(Boolean);
+    }
+
+    function renderCompanyNode(company) {
+      const bodyId = `company-body-${company.id}`;
+      return `<div class="tree-node">
+        <div class="tree-row">
+          <span class="tree-toggle" onclick="toggleTreeNode('${bodyId}', this)">${company.departments.length ? "▾" : ""}</span>
+          <input type="checkbox" data-tree="company" data-id="${company.id}" onchange="toggleTreeGroup('company', '${company.id}', this.checked)" />
+          <span>${escapeHtml(company.name)}</span>
+        </div>
+        <div class="tree-children" id="${bodyId}">${company.departments.map(dept => renderDepartmentNode(dept)).join("")}</div>
+      </div>`;
+    }
+
+    function renderDepartmentNode(dept) {
+      const bodyId = `dept-body-${dept.id}`;
+      return `<div class="tree-node">
+        <div class="tree-row">
+          <span class="tree-toggle" onclick="toggleTreeNode('${bodyId}', this)">${dept.persons.length ? "▾" : ""}</span>
+          <input type="checkbox" data-tree="dept" data-id="${dept.id}" onchange="toggleTreeGroup('dept', '${dept.id}', this.checked)" />
+          <span>${escapeHtml(dept.name)}</span>
+        </div>
+        <div class="tree-children" id="${bodyId}">
+          ${dept.persons.map(person => `<div class="tree-node"><div class="tree-row"><span class="tree-toggle"></span><input type="checkbox" data-tree="person" data-id="${person.id}" ${draftAttendeeIds.includes(person.id) ? "checked" : ""} onchange="toggleDraftPerson('${person.id}', this.checked)" /><span>${escapeHtml(person.name)}</span></div></div>`).join("")}
+        </div>
+      </div>`;
+    }
+
+    function renderPersonnelTree(keyword = "") {
+      const container = document.getElementById("personnelTree");
+      const data = filterPersonnelTree(keyword);
+      container.innerHTML = data.length ? data.map(company => renderCompanyNode(company)).join("") : '<div class="tree-empty">未搜索到匹配的公司、部门或人员</div>';
+      updateTreeCheckStates();
+    }
+
+    function updateTreeCheckStates() {
+      document.querySelectorAll('input[data-tree="company"]').forEach(checkbox => {
+        const ids = getPersonIdsByCompany(checkbox.dataset.id);
+        const checkedCount = ids.filter(id => draftAttendeeIds.includes(id)).length;
+        checkbox.checked = ids.length > 0 && checkedCount === ids.length;
+        checkbox.indeterminate = checkedCount > 0 && checkedCount < ids.length;
+      });
+      document.querySelectorAll('input[data-tree="dept"]').forEach(checkbox => {
+        const ids = getPersonIdsByDepartment(checkbox.dataset.id);
+        const checkedCount = ids.filter(id => draftAttendeeIds.includes(id)).length;
+        checkbox.checked = ids.length > 0 && checkedCount === ids.length;
+        checkbox.indeterminate = checkedCount > 0 && checkedCount < ids.length;
+      });
+    }
+
+    function toggleTreeNode(targetId, trigger) {
+      const target = document.getElementById(targetId);
+      if (!target) return;
+      const isHidden = target.style.display === "none";
+      target.style.display = isHidden ? "" : "none";
+      trigger.textContent = isHidden ? "▾" : "▸";
+    }
+
+    function toggleTreeGroup(type, id, checked) {
+      const personIds = type === "company" ? getPersonIdsByCompany(id) : getPersonIdsByDepartment(id);
+      const set = new Set(draftAttendeeIds);
+      personIds.forEach(personId => checked ? set.add(personId) : set.delete(personId));
+      draftAttendeeIds = [...set];
+      renderPersonnelTree(document.getElementById("personSearchInput").value.trim());
+    }
+
+    function toggleDraftPerson(personId, checked) {
+      const set = new Set(draftAttendeeIds);
+      checked ? set.add(personId) : set.delete(personId);
+      draftAttendeeIds = [...set];
+      updateTreeCheckStates();
+    }
+
+    function openAttendeeSelector() {
+      draftAttendeeIds = [...selectedAttendeeIds];
+      document.getElementById("personSearchInput").value = "";
+      renderPersonnelTree();
+      openMask("attendeeMask");
+    }
+
+    function confirmAttendeeSelection() {
+      selectedAttendeeIds = [...draftAttendeeIds];
+      renderSelectedAttendees();
+      closeAttendeeSelector();
+    }
+
+    function clearForm() {
+      document.getElementById("editId").value = "";
+      document.getElementById("editType").value = currentTab;
+      document.getElementById("editDate").value = today();
+      document.getElementById("editTime").value = nowTime();
+      document.getElementById("editShift").value = "";
+      document.getElementById("editTeam").value = "";
+      document.getElementById("editRecorder").value = CURRENT_OPERATOR;
+      document.getElementById("editAttendees").value = "";
+      document.getElementById("editAttendeeIds").value = "";
+      document.getElementById("editWorkPlan").value = "";
+      document.getElementById("editWorkSummary").value = "";
+      document.getElementById("editTodoItems").value = "";
+      document.getElementById("editIssues").value = "";
+      document.getElementById("editNotes").value = "";
+      document.getElementById("workReferenceSelect").value = "";
+      selectedAttendeeIds = [];
+      selectedFiles = { photo: [], recording: [], video: [] };
+      renderSelectedAttendees();
+      renderActualAttendeeReadonly();
+      renderFileList("photo");
+      renderFileList("recording");
+      renderFileList("video");
+      handleTypeChange();
+    }
+
+    function openCreate() {
+      document.getElementById("formTitle").textContent = "新增会议";
+      clearForm();
+      openMask("formMask");
+    }
+
+    function openEdit(id) {
+      const meeting = allMeetings.find(item => item.id === id);
+      if (!meeting) return;
+      document.getElementById("formTitle").textContent = "编辑会议";
+      document.getElementById("editId").value = meeting.id;
+      document.getElementById("editType").value = meeting.type;
+      document.getElementById("editDate").value = meeting.date || today();
+      document.getElementById("editTime").value = meeting.time || "";
+      document.getElementById("editShift").value = meeting.shift || "";
+      document.getElementById("editTeam").value = meeting.team || "";
+      document.getElementById("editRecorder").value = CURRENT_OPERATOR;
+      selectedAttendeeIds = Array.isArray(meeting.attendeeIds) && meeting.attendeeIds.length
+        ? [...meeting.attendeeIds]
+        : inferAttendeeIdsFromNames(meeting.attendees || "");
+      document.getElementById("editWorkPlan").value = meeting.workPlan || "";
+      document.getElementById("editWorkSummary").value = meeting.workSummary || "";
+      document.getElementById("editTodoItems").value = meeting.todoItems || "";
+      document.getElementById("editIssues").value = meeting.issues || "";
+      document.getElementById("editNotes").value = meeting.notes || "";
+      selectedFiles = {
+        photo: Array.isArray(meeting.photos) ? [...meeting.photos] : [],
+        recording: Array.isArray(meeting.recordings) ? [...meeting.recordings] : [],
+        video: Array.isArray(meeting.videos) ? [...meeting.videos] : []
+      };
+      renderSelectedAttendees();
+      renderActualAttendeeReadonly(meeting);
+      renderFileList("photo");
+      renderFileList("recording");
+      renderFileList("video");
+      handleTypeChange(
+        meeting.workReferenceId || "",
+        meeting.workReferenceId
+          ? ((meeting.type === "before" ? meeting.workPlan : meeting.workSummary) || meeting.referenceContent || "")
+          : ""
+      );
+      closeDetailSheet();
+      openMask("formMask");
+    }
+
+    function getAvailableReferenceMeetings(formType) {
+      const currentId = document.getElementById("editId").value;
+      const config = getReferenceConfig(formType);
+      return allMeetings
+        .filter(item => item.type === config.sourceType && item.id !== currentId && getReferenceContentForFormType(formType, item))
+        .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+    }
+
+    function renderWorkReferenceOptions(selectedId = "", customContent = null) {
+      const type = document.getElementById("editType").value;
+      const config = getReferenceConfig(type);
+      const select = document.getElementById("workReferenceSelect");
+      let options = getAvailableReferenceMeetings(type);
+      const selectedMeeting = selectedId ? allMeetings.find(item => item.id === selectedId) : null;
+      if (selectedMeeting && !options.some(item => item.id === selectedId)) {
+        options = [selectedMeeting, ...options];
+      }
+      select.innerHTML = [`<option value="">${config.placeholder}</option>`, ...options.map(item => `<option value="${item.id}" ${item.id === selectedId ? "selected" : ""}>${escapeHtml(buildReferenceOptionLabel(item))}</option>`)].join("");
+      updateReferenceTip(selectedId);
+      updateReferenceBox(selectedId, customContent);
+    }
+
+    function updateReferenceTip(referenceId) {
+      const type = document.getElementById("editType").value;
+      const config = getReferenceConfig(type);
+      const tip = document.getElementById("referenceTip");
+      if (!referenceId) {
+        tip.textContent = getAvailableReferenceMeetings(type).length ? config.tip : config.emptyTip;
+        return;
+      }
+      const meeting = allMeetings.find(item => item.id === referenceId);
+      tip.textContent = meeting ? `已引用：${config.contentLabel}｜${buildReferenceOptionLabel(meeting)}` : config.tip;
+    }
+
+    function getReferenceTargetFieldId(type) {
+      return type === "before" ? "editWorkPlan" : "editWorkSummary";
+    }
+
+    function getReferenceTargetFieldLabel(type) {
+      return type === "before" ? "工作安排" : "工作总结";
+    }
+
+    function fillReferenceToMainField(type, content) {
+      const field = document.getElementById(getReferenceTargetFieldId(type));
+      if (!field) return;
+      field.value = content || "";
+    }
+
+    function updateReferenceBox(referenceId, customContent = null) {
+      const box = document.getElementById("referenceBox");
+      if (!referenceId) {
+        box.classList.remove("show");
+        box.innerHTML = "";
+        return;
+      }
+      const type = document.getElementById("editType").value;
+      const meeting = allMeetings.find(item => item.id === referenceId);
+      if (!meeting) {
+        box.classList.remove("show");
+        box.innerHTML = "";
+        return;
+      }
+      const sourceContent = getReferenceContentForFormType(type, meeting) || "";
+      const content = customContent === null ? sourceContent : customContent;
+      const targetLabel = getReferenceTargetFieldLabel(type);
+      box.innerHTML = `
+        <div class="content-block-title" style="margin-bottom:6px;">引用内容</div>
+        <div class="reference-meta">${escapeHtml(buildReferenceOptionLabel(meeting))}</div>
+        <div class="reference-meta">已带入下方“${targetLabel}”，可直接在对应输入框继续编辑。</div>
+        <div style="font-size:13px; line-height:1.7; color:var(--text); white-space:pre-wrap;">${escapeHtml(content)}</div>
+      `;
+      box.classList.add("show");
+    }
+
+    function applyWorkReference(referenceId) {
+      const type = document.getElementById("editType").value;
+      const meeting = allMeetings.find(item => item.id === referenceId);
+      const content = meeting ? (getReferenceContentForFormType(type, meeting) || "") : "";
+      updateReferenceTip(referenceId);
+      updateReferenceBox(referenceId, content);
+      if (referenceId) {
+        fillReferenceToMainField(type, content);
+        showToast(`${getReferenceTargetFieldLabel(type)}已带出引用内容`);
+      }
+    }
+
+    function handleTypeChange(selectedId = "", customContent = null) {
+      const type = document.getElementById("editType").value;
+      document.getElementById("beforeFields").style.display = type === "before" ? "block" : "none";
+      document.getElementById("afterFields").style.display = type === "after" ? "block" : "none";
+      renderWorkReferenceOptions(selectedId, customContent);
+    }
+
+    function triggerFileInput(inputId) {
+      const input = document.getElementById(inputId);
+      if (input) input.click();
+    }
+
+    function handleFileSelect(type, files) {
+      const names = Array.from(files || []).map(file => file.name).filter(Boolean);
+      selectedFiles[type] = [...selectedFiles[type], ...names.filter(name => !selectedFiles[type].includes(name))];
+      renderFileList(type);
+      const inputId = type === "photo" ? "photoInput" : type === "recording" ? "recordingInput" : "videoInput";
+      const input = document.getElementById(inputId);
+      if (input) input.value = "";
+    }
+
+    function removeSelectedFile(type, index) {
+      selectedFiles[type].splice(index, 1);
+      renderFileList(type);
+    }
+
+    function renderFileList(type) {
+      const containerId = type === "photo" ? "photoList" : type === "recording" ? "recordingList" : "videoList";
+      const container = document.getElementById(containerId);
+      const files = selectedFiles[type] || [];
+      container.innerHTML = files.length
+        ? files.map((name, index) => `<span class="file-chip">${escapeHtml(name)}<button class="chip-remove" type="button" onclick="removeSelectedFile('${type}', ${index})">×</button></span>`).join("")
+        : '<span class="upload-empty">暂未选择文件</span>';
+    }
+
+    function saveMeeting() {
+      const id = document.getElementById("editId").value;
+      const type = document.getElementById("editType").value;
+      const date = document.getElementById("editDate").value;
+      const time = document.getElementById("editTime").value;
+      const shift = document.getElementById("editShift").value;
+      const team = document.getElementById("editTeam").value.trim();
+      const attendees = getSelectedAttendeeNames().join("、");
+      const workPlan = document.getElementById("editWorkPlan").value.trim();
+      const workSummary = document.getElementById("editWorkSummary").value.trim();
+      const todoItems = document.getElementById("editTodoItems").value.trim();
+      const issues = document.getElementById("editIssues").value.trim();
+      const notes = document.getElementById("editNotes").value.trim();
+      const workReferenceId = document.getElementById("workReferenceSelect").value;
+      const referenceMeeting = workReferenceId ? allMeetings.find(item => item.id === workReferenceId) : null;
+      const referenceContent = referenceMeeting ? (type === "before" ? workPlan : workSummary) : "";
+
+      if (!date) return showToast("请选择日期");
+      if (!shift) return showToast("请选择班次");
+      if (!team) return showToast("请输入班组名称");
+      if (!attendees) return showToast("请填写参会人员");
+      if (type === "before" && !workPlan) return showToast("请填写工作安排");
+      if (type === "after" && !workSummary) return showToast("请填写工作总结");
+      if (type === "after" && !todoItems) return showToast("请填写待办事项");
+
+      const existing = allMeetings.find(item => item.id === id) || {};
+      const config = getReferenceConfig(type);
+      const record = normalizeMeeting({
+        id: id || undefined,
+        type,
+        date,
+        time,
+        shift,
+        team,
+        recorder: CURRENT_OPERATOR,
+        attendees,
+        attendeeIds: [...selectedAttendeeIds],
+        actualAttendeeIds: Array.isArray(existing.actualAttendeeIds) ? [...existing.actualAttendeeIds] : [],
+        actualAttendees: existing.actualAttendees || "",
+        checkInRecords: Array.isArray(existing.checkInRecords) ? [...existing.checkInRecords] : [],
+        checkInToken: existing.checkInToken || "",
+        workPlan,
+        workSummary,
+        todoItems,
+        workReferenceId,
+        workReferenceLabel: referenceMeeting ? `${config.contentLabel}｜${buildReferenceOptionLabel(referenceMeeting)}` : "",
+        referenceContentLabel: referenceMeeting ? config.contentLabel : "",
+        referenceContent,
+        issues,
+        notes,
+        photos: [...selectedFiles.photo],
+        recordings: [...selectedFiles.recording],
+        videos: [...selectedFiles.video],
+        createdAt: existing.createdAt || new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      });
+
+      if (id) {
+        const index = allMeetings.findIndex(item => item.id === id);
+        if (index > -1) allMeetings[index] = record;
+      } else {
+        allMeetings.unshift(record);
+      }
+
+      saveData();
+      renderAll();
+      closeFormSheet();
+      showToast(id ? "会议已更新" : "会议已新增");
+    }
+
+    function buildDetailItem(label, value, full = false, multiline = false) {
+      return `
+        <div class="detail-item${full ? " full" : ""}">
+          <div class="detail-label">${label}</div>
+          <div class="detail-value${multiline ? " multiline" : ""}">${multiline ? escapeHtml(value) : value}</div>
+        </div>
+      `;
+    }
+
+    function buildAttachmentDetail(label, files) {
+      if (!Array.isArray(files) || !files.length) return "";
+      return buildDetailItem(label, files.map(name => `<span class="file-chip">${escapeHtml(name)}</span>`).join(""), true, false);
+    }
+
+    function openDetail(id) {
+      currentDetailId = id;
+      const meeting = allMeetings.find(item => item.id === id);
+      if (!meeting) return;
+      const typeLabel = meeting.type === "before" ? "班前会" : "班后会";
+      const attendeeCount = getAttendeeCount(meeting);
+      const actualAttendeeCount = getActualAttendeeCount(meeting);
+      const referenceSource = getReferenceSourceLabel(meeting);
+      const attendeeDisplay = meeting.attendees
+        ? `${meeting.attendees}${attendeeCount ? `（共 ${attendeeCount} 人）` : ""}`
+        : "";
+      const actualAttendeeDetail = buildActualAttendeeDetail(meeting);
+      const actualAttendeeSummary = actualAttendeeCount ? `已签到 ${actualAttendeeCount} 人` : "暂无签到人员";
+
+      const baseSection = [
+        buildDetailItem("会议类型", `<span class="type-tag ${meeting.type}">${typeLabel}</span>`),
+        buildDetailItem("日期", escapeHtml(meeting.date || "-")),
+        meeting.time ? buildDetailItem("时间", escapeHtml(meeting.time)) : "",
+        buildDetailItem("班次", escapeHtml(meeting.shift || "-")),
+        buildDetailItem("班组", escapeHtml(meeting.team || "-")),
+        buildDetailItem("记录人", escapeHtml(meeting.recorder || CURRENT_OPERATOR)),
+        attendeeDisplay ? buildDetailItem("参会人员", escapeHtml(attendeeDisplay), true) : "",
+        buildDetailItem("实到人员", actualAttendeeDetail || escapeHtml(actualAttendeeSummary), true)
+      ].filter(Boolean).join("");
+
+      const contentSection = (meeting.type === "before"
+        ? [buildDetailItem("工作安排", meeting.workPlan || meeting.work || "", true, true)]
+        : [
+            buildDetailItem("工作总结", meeting.workSummary || meeting.work || "", true, true),
+            buildDetailItem("待办事项", meeting.todoItems || "", true, true)
+          ]
+      ).filter(Boolean).join("");
+
+      const optionalSection = [
+        referenceSource ? buildDetailItem("引用来源", escapeHtml(referenceSource), true) : "",
+        meeting.referenceContent ? buildDetailItem("引用内容", meeting.referenceContent, true, true) : "",
+        meeting.issues ? buildDetailItem("存在问题", meeting.issues, true, true) : "",
+        meeting.notes ? buildDetailItem("备注说明", meeting.notes, true, true) : "",
+        buildAttachmentDetail("会议现场照片", meeting.photos),
+        buildAttachmentDetail("会议录屏文件", meeting.recordings),
+        buildAttachmentDetail("现场视频", meeting.videos)
+      ].filter(Boolean).join("");
+
+      const metaSection = [
+        buildDetailItem("创建时间", escapeHtml(formatTimeText(meeting.createdAt))),
+        buildDetailItem("最后修改", escapeHtml(formatTimeText(meeting.updatedAt)))
+      ].join("");
+
+      const sections = [baseSection, contentSection, optionalSection, metaSection].filter(Boolean);
+      document.getElementById("detailBody").innerHTML = `<div class="detail-grid">${sections.map((section, index) => `${index ? '<hr class="detail-divider">' : ""}${section}`).join("")}</div>`;
+      openMask("detailMask");
+    }
+
+    function editCurrentMeeting() {
+      if (!currentDetailId) return;
+      openEdit(currentDetailId);
+    }
+
+    function openCurrentMeetingQr() {
+      if (!currentDetailId) return;
+      openCheckinQr(currentDetailId);
+    }
+
+    function deleteCurrentMeeting() {
+      if (!currentDetailId) return;
+      deleteMeeting(currentDetailId);
+    }
+
+    function closeDeleteConfirm() {
+      pendingDeleteMeetingId = "";
+      closeMask("deleteConfirmMask");
+    }
+
+    function deleteMeeting(id) {
+      const meeting = allMeetings.find(item => item.id === id);
+      if (!meeting) return;
+      pendingDeleteMeetingId = id;
+      document.getElementById("deleteConfirmTitle").textContent = `确认删除${meeting.type === "before" ? "班前会" : "班后会"}记录吗？`;
+      document.getElementById("deleteConfirmDesc").textContent = "删除后不可恢复";
+      openMask("deleteConfirmMask");
+    }
+
+    function confirmDeleteMeeting() {
+      const id = pendingDeleteMeetingId;
+      closeDeleteConfirm();
+      if (!id) return;
+      allMeetings = allMeetings.filter(item => item.id !== id);
+      saveData();
+      renderAll();
+      if (currentDetailId === id) closeDetailSheet();
+      showToast("已删除会议记录");
+    }
+
+    function openCheckinQr(id) {
+      const meeting = allMeetings.find(item => item.id === id);
+      if (!meeting) {
+        showToast("会议不存在");
+        return;
+      }
+      const checkinPayload = buildCheckinQrPayload(meeting);
+      document.getElementById("checkinQrDesc").textContent = buildCheckinQrDesc(meeting);
+      document.getElementById("checkinQrImage").src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=10&data=${encodeURIComponent(checkinPayload)}`;
+      openMask("checkinQrMask");
+    }
+
+    function closeCheckinQr() {
+      document.getElementById("checkinQrImage").removeAttribute("src");
+      closeMask("checkinQrMask");
+    }
+
+    function exportAllData() {
+      const blob = new Blob([JSON.stringify(allMeetings, null, 2)], { type: "application/json" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `班前班后会记录_${today()}.json`;
+      link.click();
+      showToast(`已导出 ${allMeetings.length} 条记录`);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function renderAll() {
+      allMeetings = allMeetings.map(normalizeMeeting).sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+      renderRecordTypeFilter();
+      renderCalendar();
+      renderRecordsList();
+    }
+
+    function init() {
+      renderShiftOptions();
+      updateCurrentDate();
+      allMeetings = loadData();
+      ensureDemoData();
+      allMeetings = loadData();
+      currentCalendarWeek = getWeekStart(today());
+      document.getElementById("editRecorder").value = CURRENT_OPERATOR;
+      document.getElementById("editDate").value = today();
+      document.getElementById("editTime").value = nowTime();
+      renderSelectedAttendees();
+      renderActualAttendeeReadonly();
+      renderFileList("photo");
+      renderFileList("recording");
+      renderFileList("video");
+      renderAll();
+      handleTypeChange();
+    }
+
+    document.getElementById("formMask").addEventListener("click", function (event) {
+      if (event.target === this) closeFormSheet();
+    });
+
+    document.getElementById("detailMask").addEventListener("click", function (event) {
+      if (event.target === this) closeDetailSheet();
+    });
+
+    document.getElementById("attendeeMask").addEventListener("click", function (event) {
+      if (event.target === this) closeAttendeeSelector();
+    });
+
+    window.addEventListener("load", init);
+  </script>
+</body>
+</html>

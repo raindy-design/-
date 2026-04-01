@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>矿山班前班后会管理系统 - 入口</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .apps {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .app-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .app-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .app-card-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .app-card-header.mobile {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .app-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .app-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .app-desc {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .app-card-body {
+            padding: 25px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            color: #27ae60;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .app-card-footer {
+            padding: 0 25px 25px;
+        }
+
+        .btn-link {
+            display: inline-block;
+            width: 100%;
+            padding: 14px 20px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-link.mobile {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .btn-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .info-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 25px;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .info-section h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .info-section p {
+            font-size: 14px;
+            line-height: 1.8;
+            opacity: 0.95;
+            margin-bottom: 10px;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .tech-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .footer {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            .apps {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .app-card-header {
+                padding: 20px;
+            }
+
+            .app-icon {
+                font-size: 36px;
+            }
+
+            .app-title {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⛏️ 矿山班前班后会管理系统</h1>
+            <p>AI 直接操作系统应用 - 完整的班会管理解决方案</p>
+        </div>
+
+        <div class="info-section">
+            <h3>🎯 系统概述</h3>
+            <p>这是一个完整的地下矿山班前班后会管理系统，为班组长和管理人员提供便捷的会议记录、数据继承和分析功能。系统采用 HTML 链接格式开发，支持 PC 端和移动端两种操作界面。</p>
+            <p>✨ <strong>核心特性：</strong> 班前班后会记录、智能数据继承、会议统计、历史查询、数据导出</p>
+            <div class="tech-stack">
+                <span class="tech-badge">HTML5</span>
+                <span class="tech-badge">CSS3</span>
+                <span class="tech-badge">JavaScript ES6+</span>
+                <span class="tech-badge">LocalStorage 数据持久化</span>
+            </div>
+        </div>
+
+        <div class="apps">
+            <!-- PC 端 -->
+            <div class="app-card">
+                <div class="app-card-header">
+                    <div class="app-icon">🖥️</div>
+                    <div class="app-title">PC 管理系统</div>
+                    <div class="app-desc">完整的班会管理平台</div>
+                </div>
+                <div class="app-card-body">
+                    <ul class="feature-list">
+                        <li>班前班后会统一管理</li>
+                        <li>可视化会议卡片展示</li>
+                        <li>详细会议信息编辑</li>
+                        <li>实时统计数据展示</li>
+                        <li>数据导出功能</li>
+                        <li>响应式界面设计</li>
+                    </ul>
+                </div>
+                <div class="app-card-footer">
+                    <a href="mine-meetings-pc.html" class="btn-link">打开 PC 管理系统 →</a>
+                </div>
+            </div>
+
+            <!-- 移动端 -->
+            <div class="app-card">
+                <div class="app-card-header mobile">
+                    <div class="app-icon">📱</div>
+                    <div class="app-title">移动端 App</div>
+                    <div class="app-desc">随时随地进行班会记录</div>
+                </div>
+                <div class="app-card-body">
+                    <ul class="feature-list">
+                        <li>快速新建会议记录</li>
+                        <li>智能数据继承功能</li>
+                        <li>班前班后会切换</li>
+                        <li>会议历史查询</li>
+                        <li>数据管理工具</li>
+                        <li>完整移动端优化</li>
+                    </ul>
+                </div>
+                <div class="app-card-footer">
+                    <a href="mine-meetings-app.html" class="btn-link mobile">打开移动端 App →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3>📋 使用指南</h3>
+            <p><strong>班前会记录：</strong> 记录班组每日早晨的安全交底、工作安排、安全提醒等内容。班长在班前会上统一安排、部署工作，强调安全事项。</p>
+            <p><strong>班后会记录：</strong> 记录班组下班前的总结，包括当班完成情况、存在的问题、改进建议等。支持从班前会数据自动继承，避免重复输入。</p>
+            <p><strong>数据同步：</strong> PC 端和移动端共享同一个数据库（LocalStorage），任何设备上的更新都会自动同步到其他设备。</p>
+            <p><strong>💡 提示：</strong> 在移动端创建班后会时，系统会自动检测同一天的班前会记录，并提供"继承"功能快速填充参会人员、班次等信息。</p>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 矿山班前班后会管理系统 | 支持 PC 和移动端 | 数据保存在本地</p>
+        </div>
+    </div>
+</body>
+</html>
